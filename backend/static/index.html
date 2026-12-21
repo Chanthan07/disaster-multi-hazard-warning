@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multi-Hazard Disaster Early Warning Centre</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Multi-Hazard Early Warning &amp; Disaster Control Centre</h1>
+      <p class="sub">Wokwi ESP32 • Water Level • Rainfall • Seismic Vibration • MQTT + Flask</p>
+    </div>
+    <span id="overallBadge" class="badge ok">NORMAL</span>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <div class="card"><div class="label">Water Level</div><div class="val" id="waterVal">-- cm</div><div class="sub" id="floodSt">--</div></div>
+      <div class="card"><div class="label">Rainfall Intensity</div><div class="val" id="rainVal">-- mm/hr</div><div class="sub" id="rainSt">--</div></div>
+      <div class="card"><div class="label">Seismic Vibration</div><div class="val" id="quakeVal">--</div><div class="sub" id="quakeSt">--</div></div>
+      <div class="card"><div class="label">Composite Risk Score</div><div class="val" id="riskVal">0 / 100</div><div class="sub">Flood + Rain + Seismic</div></div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>Hazard Scenario Simulator &amp; Trend</h2>
+        <div class="btn-group">
+          <button class="btn" onclick="sim('clear')">All Clear</button>
+          <button class="btn warn" onclick="sim('cloudburst')">Cloudburst Rain</button>
+          <button class="btn danger" onclick="sim('flood')">River Flood</button>
+          <button class="btn danger" onclick="sim('earthquake')">Earthquake Tremor</button>
+        </div>
+      </div>
+      <canvas id="trendCanvas" width="940" height="165"></canvas>
+    </section>
+
+    <section class="split">
+      <div class="card">
+        <div class="row-between">
+          <h2>Early Warning Notifications</h2>
+          <button class="btn secondary" onclick="clearWarnings()">Clear</button>
+        </div>
+        <div id="warnList" class="list"></div>
+      </div>
+      <div class="card">
+        <h2>Historical Sensor Readings</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Disaster historical data">
+          <table>
+            <thead><tr><th>Time</th><th>Water</th><th>Rain</th><th>Seismic</th><th>Risk</th></tr></thead>
+            <tbody id="histBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
